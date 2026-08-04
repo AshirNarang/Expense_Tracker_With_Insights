@@ -52,7 +52,7 @@ def get_details(id):
     cursor = conn.cursor()
     query = "SELECT * FROM expenses WHERE id=%s"
     cursor.execute(query,(id,))
-    row = cursor.fetchall()
+    row = cursor.fetchone()
     conn.close()
     return row
 
@@ -100,4 +100,57 @@ def update_details(id,date,category,amt,desc):
     conn.commit()
     conn.close()
 
+def dynamic_search(id_min,id_max,date_from,date_to,categories,amount_min,amount_max,description,sort):
 
+    SORT_OPTIONS = {
+    "Newest First": "date DESC",
+    "Oldest First": "date ASC",
+    "Highest Amount": "amount DESC",
+    "Lowest Amount": "amount ASC",
+    }
+
+    query = "SELECT * FROM expenses WHERE 1=1"
+    params = []
+
+    if id_min:
+        query+= " AND id >= %s"
+        params.append(id_min)
+
+    if id_max:
+        query+= " AND id <= %s"
+        params.append(id_max)
+
+    if date_from:
+        query += " AND date >= %s"
+        params.append(date_from)
+
+    if date_to:
+        query += " AND date <= %s"
+        params.append(date_to)
+
+    if categories:
+        placeholders = ",".join(["%s"] * len(categories))
+        query += f" AND category IN ({placeholders})"
+        params.extend(categories)
+    
+    if amount_min>0:
+        query += " AND amount >= %s"
+        params.append(amount_min)
+
+    if amount_max>0:
+        query += " AND amount <= %s"
+        params.append(amount_max)
+
+    if description:
+        query += " AND description LIKE %s"
+        params.append(f"%{description}%")
+
+    if sort!= "None":
+        query += f" ORDER BY {SORT_OPTIONS[sort]}"
+
+    conn = connect()
+    cursor = conn.cursor()
+    cursor.execute(query, params)
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
