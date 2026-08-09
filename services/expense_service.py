@@ -22,3 +22,6 @@ def update_expense(id,date,category,amount,description):
 
 def delete_expense(id):
     database.delete_details(id)
+
+def get_expenses():
+    return database.get_expense()
