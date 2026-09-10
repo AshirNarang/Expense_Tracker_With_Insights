@@ -620,18 +620,33 @@ management, analytics, reports, and multi-currency functionality.
 
 ## 📸 Screenshots
 
-*Add screenshots of the application here.*
+### Dashboard
 
-Recommended screenshots:
+![Dashboard](screenshots/dashboard.png)
 
-1.  Login / Signup
-2.  Dashboard
-3.  Transactions
-4.  Analytics
-5.  Reports
-6.  Expense Manager
-7.  Settings
-8.  Mobile interface
+### Expense Management
+
+![Expense Management](screenshots/manage.png)
+
+### Transactions
+
+![Transactions](screenshots/transactions.png)
+
+### Analytics
+
+![Analytics](screenshots/analytics.png)
+
+### Smart Insights
+
+![Smart Insights](screenshots/insights.png)
+
+### Reports
+
+![Reports](screenshots/reports.png)
+
+### Profile & Preferences
+
+![Profile](screenshots/profile.png)
 
 ------------------------------------------------------------------------
 
