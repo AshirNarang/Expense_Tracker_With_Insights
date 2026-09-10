@@ -1,0 +1,9 @@
+streamlit
+pandas
+plotly
+psycopg[binary]
+bcrypt
+openpyxl
+requests
+supabase
+streamlit-cookies-controller
